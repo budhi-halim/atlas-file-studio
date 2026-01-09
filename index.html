@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas File Studio</title>
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Atlas File Studio</h1>
+          <p class="subtitle">Turn a folder into a clean, conflict‑free download in seconds.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="card" aria-label="Workspace">
+      <section class="controls" aria-label="Controls">
+        <div class="field">
+          <label for="picker" class="picker-label">Folder</label>
+          <div class="filebox">
+            <div class="filebox-ui" aria-hidden="true">
+              <div class="filebox-main">
+                <span class="filebox-title">Choose folder</span>
+                <span id="fileHint" class="filebox-hint">No folder selected</span>
+              </div>
+              <span class="filebox-chip">Browse</span>
+            </div>
+            <input id="picker" class="fileinput" type="file" webkitdirectory directory multiple />
+          </div>
+          <p class="help">Your files stay on your device. This runs entirely in your browser.</p>
+        </div>
+
+        <div class="options">
+          <label class="toggle">
+            <input id="zipOutput" type="checkbox" checked />
+            <span>Download as a single ZIP</span>
+          </label>
+          <label class="toggle">
+            <input id="preserveExtCase" type="checkbox" checked />
+            <span>Keep extension letter‑case</span>
+          </label>
+        </div>
+
+        <button id="processBtn" class="btn" disabled>
+          <span class="btn-label">Create download</span>
+        </button>
+      </section>
+
+      <section class="status" aria-live="polite" aria-label="Status">
+        <div class="progress-row">
+          <div id="progress" class="progress" aria-label="Progress">
+            <div class="bar" style="width:0%"></div>
+          </div>
+          <div id="progressPct" class="progress-pct" aria-hidden="true">0%</div>
+        </div>
+        <div id="log" class="log" role="status"></div>
+      </section>
+
+      <section class="preview" aria-label="Preview">
+        <div class="preview-head">
+          <h2>Preview</h2>
+          <span class="pill">Flattened output</span>
+        </div>
+        <div id="previewList" class="preview-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Atlas File Studio renames by file type (A…Z, AA…), flattens folders, and packages everything for download.</p>
+    </footer>
+  </div>
+</body>
+</html>
